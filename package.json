@@ -1,0 +1,38 @@
+{
+  "name": "circuit-breaker",
+  "version": "0.1.0",
+  "description": "A production-grade circuit breaker with a sliding failure-rate window, half-open probing, and per-call timeouts — protects a system from a dependency that's already failing, rather than coordinating access to one.",
+  "license": "MIT",
+  "author": "Prince Gupta <princegupta-dev>",
+  "main": "dist/lib/index.js",
+  "types": "dist/lib/index.d.ts",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev:demo": "ts-node src/demo/server.ts",
+    "start:demo": "node dist/demo/server.js",
+    "test": "jest --runInBand",
+    "test:watch": "jest --runInBand --watch",
+    "bench": "ts-node bench/breakerOverhead.ts",
+    "lint": "eslint 'src/**/*.ts' 'test/**/*.ts' 'bench/**/*.ts'",
+    "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\" \"bench/**/*.ts\""
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/jest": "^29.5.12",
+    "@types/node": "^20.14.10",
+    "@typescript-eslint/eslint-plugin": "^7.16.1",
+    "@typescript-eslint/parser": "^7.16.1",
+    "eslint": "^8.57.0",
+    "jest": "^29.7.0",
+    "prettier": "^3.3.3",
+    "ts-jest": "^29.2.2",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.5.3"
+  }
+}
